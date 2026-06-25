@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Good Morning</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #20104f, #05010f 70%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.7;
+    animation: float 6s infinite alternate;
+  }
+
+  .glow.one {
+    background: #ff00cc;
+    top: -80px;
+    left: -80px;
+  }
+
+  .glow.two {
+    background: #00ffff;
+    bottom: -80px;
+    right: -80px;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(40px) scale(1.15); }
+  }
+
+  .card {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(18px);
+    text-align: center;
+    box-shadow: 0 0 35px rgba(0,255,255,0.35);
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow:
+      0 0 10px #ff00cc,
+      0 0 20px #00ffff,
+      0 0 35px #ff00cc;
+    animation: pulse 2s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+
+  .sun {
+    font-size: 4rem;
+    margin: 15px 0;
+    animation: spin 8s linear infinite;
+    filter: drop-shadow(0 0 20px #ffd700);
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .name {
+    color: #00ffff;
+    font-weight: bold;
+    text-shadow: 0 0 15px #00ffff;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #f3f3f3;
+    margin: 18px 0;
+  }
+
+  .btn {
+    margin-top: 20px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #ff00cc, #00ffff);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #00ffff;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px #ff00cc;
+  }
+
+  .message {
+    margin-top: 22px;
+    display: none;
+    color: #ffeb3b;
+    text-shadow: 0 0 12px #ffeb3b;
+    font-size: 1.1rem;
+  }
+
+  .hearts {
+    position: absolute;
+    bottom: -30px;
+    font-size: 22px;
+    animation: rise 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes rise {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+      transform: translateY(-110vh) scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .sun { font-size: 3.4rem; }
+    p { font-size: 0.98rem; }
+    .card { padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="card">
+    <div class="sun">☀️</div>
+    <h1>Good Morning</h1>
+    <h2 class="name">(Your name)</h2>
+
+    <p>
+      Wake up with a smile, because today is a beautiful new day made for happiness,
+      success, and sweet little moments.
+    </p>
+
+    <button class="btn" onclick="showWish()">Tap for Surprise ✨</button>
+
+    <div class="message" id="message">
+      May your morning be bright, your heart be light, and your whole day shine like neon stars 💖
+    </div>
+  </div>
+
+<script>
+  function showWish() {
+    document.getElementById("message").style.display = "block";
+    createHearts();
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 18; i++) {
+      let heart = document.createElement("div");
+      heart.className = "hearts";
+      heart.innerHTML = ["💖", "✨", "🌸", "💫"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+  }
+</script>
+
+</body>
+</html>
